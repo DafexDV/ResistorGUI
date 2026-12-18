@@ -64,13 +64,6 @@ make generate
 make build
 ```
 
-> `make generate` does not set a build type, so the default configuration is used (without optimizations). For a `Release` build, configure manually with CMake as shown above or run:
->
-> ```bash
-> cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-> make build
-> ```
-
 ## Running
 
 ```bash

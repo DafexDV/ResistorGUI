@@ -1,4 +1,5 @@
 CMAKE := cmake
+CMAKE_GEN_OPTIONS := -DCMAKE_BUILD_TYPE=Release
 
 PROJECT_DIR := .
 BUILD_DIR := ./build
@@ -16,7 +17,7 @@ clean:
 	rm -rf $(BUILD_DIR) $(APPDIR) $(APPIMAGE)
 
 generate:
-	$(CMAKE) -S $(PROJECT_DIR) -B $(BUILD_DIR)
+	$(CMAKE) -S $(PROJECT_DIR) -B $(BUILD_DIR) $(CMAKE_GEN_OPTIONS)
 
 build:
 	$(CMAKE) --build $(BUILD_DIR) --config Release
