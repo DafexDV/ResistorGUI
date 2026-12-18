@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=ResistorGUI
+GenericName=Resistor Color Code Calculator
+Comment=@PROJECT_DESCRIPTION@
+Exec=ResistorGUI
+Icon=resistor-gui
+Terminal=false
+Categories=Utility;Science;Education;
+Keywords=resistor;resistance;electronics;color code;bands;
+StartupNotify=true
+StartupWMClass=ResistorGUI

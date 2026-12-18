@@ -75,43 +75,9 @@ make build
 Install the executable to `~/.local/bin`:
 
 ```bash
-cmake --install build --prefix "$HOME/.local"
+make install # installs to $HOME/.local
+sudo make install # installs to /usr/local
 ```
-
-You can also use a system prefix, for example `/usr/local`:
-
-```bash
-sudo cmake --install build --prefix /usr/local
-```
-
-## Building an AppImage (optional)
-
-The `Makefile` includes an `appimage` target that uses `linuxdeploy`, `linuxdeploy-plugin-qt`, and `appimagetool`. These tools are usually not available in distribution repositories; download their AppImages and place them in your `PATH`:
-
-```bash
-mkdir -p "$HOME/.local/bin"
-
-wget -O "$HOME/.local/bin/linuxdeploy" \
-  https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage
-
-wget -O "$HOME/.local/bin/linuxdeploy-plugin-qt" \
-  https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/continuous/linuxdeploy-plugin-qt-x86_64.AppImage
-
-wget -O "$HOME/.local/bin/appimagetool" \
-  https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
-
-chmod +x "$HOME/.local/bin/linuxdeploy" \
-         "$HOME/.local/bin/linuxdeploy-plugin-qt" \
-         "$HOME/.local/bin/appimagetool"
-```
-
-Make sure `~/.local/bin` is in your `PATH`, then run:
-
-```bash
-make appimage
-```
-
-The result will be `ResistorGUI-x86_64.AppImage`.
 
 ## Troubleshooting
 

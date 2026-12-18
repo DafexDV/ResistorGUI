@@ -1,0 +1,11 @@
+if(NOT DEFINED MANIFEST OR NOT EXISTS "${MANIFEST}")
+    message(FATAL_ERROR "Could not find install_manifest.txt")
+endif()
+
+file(STRINGS "${MANIFEST}" installed_files)
+foreach(f IN LISTS installed_files)
+    if(EXISTS "${f}" OR IS_SYMLINK "${f}")
+        message(STATUS "Deleting: ${f}")
+        file(REMOVE "${f}")
+    endif()
+endforeach()

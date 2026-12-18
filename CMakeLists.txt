@@ -1,5 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 
+include(GNUInstallDirs)
+
 project(ResistorGUI
     LANGUAGES CXX
 )
@@ -22,10 +24,24 @@ set(GENERATED_INCLUDE_DIR
     ${CMAKE_CURRENT_BINARY_DIR}/generated
 )
 
+# Configure generated headers
 configure_file(
     ${CMAKE_CURRENT_SOURCE_DIR}/cmake/BuildInfo.hpp.in
     ${GENERATED_INCLUDE_DIR}/BuildInfo.hpp
     @ONLY
+)
+
+# Configure install assets (linux)
+configure_file(
+    ${CMAKE_CURRENT_SOURCE_DIR}/resources/linux/ResistorGUI.desktop.in
+    ${CMAKE_CURRENT_BINARY_DIR}/ResistorGUI.desktop
+    @ONLY
+)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/ResistorGUI.desktop
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/applications
+)
+install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/resources/icons/resistor-gui.svg
+    DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps
 )
 
 file(GLOB_RECURSE SOURCES
@@ -54,8 +70,6 @@ target_include_directories(ResistorGUI PRIVATE
 target_link_libraries(ResistorGUI PRIVATE
     Qt6::Widgets
 )
-
-include(GNUInstallDirs)
 
 install(TARGETS ResistorGUI
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}

@@ -3,13 +3,9 @@ CMAKE_GEN_OPTIONS := -DCMAKE_BUILD_TYPE=Release
 
 PROJECT_DIR := .
 BUILD_DIR := ./build
-APPDIR := ./AppDir
 
-LINUXDEPLOY := linuxdeploy
-LINUXDEPLOY_QT := linuxdeploy-plugin-qt
-APPIMAGETOOL := appimagetool
-
-APPIMAGE := ./ResistorGUI-x86_64.AppImage
+LOCAL_INSTALL_CMD = $(CMAKE) --install $(BUILD_DIR) --prefix "$(HOME)/.local"
+ROOT_INSTALL_CMD = $(CMAKE) --install $(BUILD_DIR) --prefix /usr/local
 
 .PHONY: clean generate build install appimage
 
@@ -20,15 +16,11 @@ generate:
 	$(CMAKE) -S $(PROJECT_DIR) -B $(BUILD_DIR) $(CMAKE_GEN_OPTIONS)
 
 build:
-	$(CMAKE) --build $(BUILD_DIR) --config Release
+	$(CMAKE) --build $(BUILD_DIR) -j"$(nproc)"
 
-install: build
-	rm -rf $(APPDIR)
-	mkdir -p $(APPDIR)
-	$(CMAKE) --install $(BUILD_DIR) --prefix $(APPDIR)/usr
+install:
+	[ "$$(id -u)" -eq 0 ] && $(ROOT_INSTALL_CMD) || $(LOCAL_INSTALL_CMD)
 
-appimage: install
-	ARCH=x86_64 $(LINUXDEPLOY) \
-		--appdir $(APPDIR) \
-		--plugin qt \
-		--output appimage
+uninstall:
+	@test -f $(BUILD_DIR)/install_manifest.txt || { echo "There is not registered installation"; exit 1; }
+	$(CMAKE) -DMANIFEST=$(abspath $(BUILD_DIR)/install_manifest.txt) -P cmake/uninstall.cmake
