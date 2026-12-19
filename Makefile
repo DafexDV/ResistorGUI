@@ -7,10 +7,10 @@ BUILD_DIR := ./build
 LOCAL_INSTALL_CMD = $(CMAKE) --install $(BUILD_DIR) --prefix "$(HOME)/.local"
 ROOT_INSTALL_CMD = $(CMAKE) --install $(BUILD_DIR) --prefix /usr/local
 
-.PHONY: clean generate build install appimage
+.PHONY: clean generate build install uninstall
 
 clean:
-	rm -rf $(BUILD_DIR) $(APPDIR) $(APPIMAGE)
+	rm -rf $(BUILD_DIR)
 
 generate:
 	$(CMAKE) -S $(PROJECT_DIR) -B $(BUILD_DIR) $(CMAKE_GEN_OPTIONS)
